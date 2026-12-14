@@ -1,5 +1,9 @@
 import request from './request'
-import type { ApiResponse, User, UserSearchParams, PaginatedUsers } from '@/types'
+import type { ActiveEmployee, ApiResponse, User, UserSearchParams, PaginatedUsers } from '@/types'
+
+export function getActiveEmployees(signal: AbortSignal): Promise<ApiResponse<ActiveEmployee[]>> {
+  return request.get('/users/active', { signal })
+}
 
 /**
  * 根据姓名搜索用户

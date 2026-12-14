@@ -19,6 +19,14 @@ export interface User {
   disabled_at: number
 }
 
+export interface ActiveEmployee {
+  id: string
+  display_name: string
+  department_path: string[]
+  job_name: string
+  disabled_at?: number
+}
+
 export interface UserSearchParams {
   name: string
   status?: number

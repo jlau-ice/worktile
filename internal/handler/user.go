@@ -18,6 +18,16 @@ func NewUserHandel(service interfaces.UserService) *UserHandler {
 	}
 }
 
+func (h *UserHandler) GetActiveEmployees(c *gin.Context) {
+	c.Header("Cache-Control", "no-store")
+	employees, err := h.service.GetActiveEmployees(c.Request.Context())
+	if err != nil {
+		response.Error(c, 500, "查询在职人员失败")
+		return
+	}
+	response.Success(c, employees)
+}
+
 func (h *UserHandler) GetUserList(c *gin.Context) {
 	ctx := c.Request.Context()
 	keyword := c.Query("name")

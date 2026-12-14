@@ -29,6 +29,7 @@ func RegisterUserRoutes(r *gin.RouterGroup, handler *handler.UserHandler) {
 	userRoutes := r.Group("/users")
 	{
 		userRoutes.GET("", handler.GetUserList)
+		userRoutes.GET("/active", handler.GetActiveEmployees)
 		userRoutes.GET("/page", handler.GetUsersByPage)
 	}
 }

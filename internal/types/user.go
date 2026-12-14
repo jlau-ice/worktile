@@ -15,6 +15,15 @@ type User struct {
 	DisabledAt     int64              `json:"disabled_at" bson:"disabled_at"`
 }
 
+// ActiveEmployee 仅包含在职名单需要的字段，部门路径从一级部门开始。
+type ActiveEmployee struct {
+	ID             primitive.ObjectID `json:"id"`
+	DisplayName    string             `json:"display_name"`
+	DepartmentPath []string           `json:"department_path"`
+	JobName        string             `json:"job_name"`
+	DisabledAt     int64              `json:"disabled_at,omitempty"`
+}
+
 type UserPageDTO struct {
 	DisplayName string `json:"display_name" form:"display_name"`
 	Status      int    `json:"status" form:"status"`

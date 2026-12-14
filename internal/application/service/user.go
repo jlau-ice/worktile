@@ -18,6 +18,10 @@ func NewUserService(
 	}
 }
 
+func (s *userService) GetActiveEmployees(ctx context.Context) ([]types.ActiveEmployee, error) {
+	return s.repo.FetchActiveEmployees(ctx)
+}
+
 func (s *userService) SearchUsers(ctx context.Context, name string) ([]types.User, error) {
 	if name == "" {
 		return nil, errors.New("name参数不能为空")
