@@ -7,13 +7,14 @@ import (
 )
 
 type workloadService struct {
-	repo interfaces.WorkloadRepository
+	repo  interfaces.WorkloadRepository
+	users interfaces.UserRepository
 }
 
-func NewWorkloadService(
-	repo interfaces.WorkloadRepository) interfaces.WorkloadService {
+func NewWorkloadService(repo interfaces.WorkloadRepository, users interfaces.UserRepository) interfaces.WorkloadService {
 	return &workloadService{
-		repo: repo,
+		repo:  repo,
+		users: users,
 	}
 }
 

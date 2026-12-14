@@ -14,6 +14,7 @@ import (
 
 type directoryUser struct {
 	ID          primitive.ObjectID `bson:"_id"`
+	UID         string             `bson:"uid"`
 	DisplayName string             `bson:"display_name"`
 	Department  primitive.ObjectID `bson:"department"`
 	Job         primitive.ObjectID `bson:"job"`
@@ -48,7 +49,7 @@ func (r *userRepository) FetchActiveEmployees(ctx context.Context) ([]types.Acti
 	// disabled_at 可能保留历史值，当前在职状态以 status 为准。
 	active := bson.M{"status": 1, "is_deleted": 0}
 	users, err := findDirectoryRows[directoryUser](ctx, r.db.Collection("users"), active,
-		bson.M{"display_name": 1, "department": 1, "job": 1, "disabled_at": 1})
+		bson.M{"uid": 1, "display_name": 1, "department": 1, "job": 1, "disabled_at": 1})
 	if err != nil {
 		return nil, err
 	}
@@ -84,6 +85,7 @@ func buildDirectory(users []directoryUser, departments []directoryDepartment, jo
 		}
 		employees = append(employees, types.ActiveEmployee{
 			ID:             user.ID,
+			UID:            user.UID,
 			DisplayName:    user.DisplayName,
 			DepartmentPath: path,
 			JobName:        titles[user.Job],

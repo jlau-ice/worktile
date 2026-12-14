@@ -7,6 +7,7 @@ import { Refresh, Search } from '@mui/icons-material'
 import { Table } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
 import { getActiveEmployees } from '@/api/user'
+import { EmployeeLink } from '@/components/EmployeeLink'
 import type { ActiveEmployee } from '@/types'
 
 const byName = new Intl.Collator('zh-CN', { numeric: true })
@@ -21,6 +22,7 @@ function historyDate(timestamp?: number) {
 const columns: ColumnsType<ActiveEmployee> = [
   {
     title: '姓名', dataIndex: 'display_name',
+    render: (_, person) => <EmployeeLink person={person} />,
     sorter: (a, b) => byName.compare(a.display_name, b.display_name),
   },
   {
@@ -47,7 +49,7 @@ const compactColumns: ColumnsType<ActiveEmployee> = [
     title: '人员及部门', key: 'employee',
     render: (_, person) => (
       <Stack spacing={0.5} alignItems="flex-start">
-        <Typography variant="body2" fontWeight={600}>{person.display_name}</Typography>
+        <EmployeeLink person={person} />
         <Typography variant="body2" color="text.secondary">
           {person.department_path.join(' / ')}　{person.job_name || '岗位未填写'}
         </Typography>

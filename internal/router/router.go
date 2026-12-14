@@ -39,5 +39,7 @@ func RegisterWorkloadRoutes(r *gin.RouterGroup, handler *handler.WorkloadHandler
 	{
 		userRoutes.GET("", handler.GetWorkloadList)
 		userRoutes.GET("/search", handler.SearchWorkloadByContent)
+		userRoutes.GET("/summary", handler.DepartmentHours)
+		userRoutes.GET("/employee", handler.EmployeeHours)
 	}
 }

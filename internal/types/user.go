@@ -18,6 +18,7 @@ type User struct {
 // ActiveEmployee 仅包含在职名单需要的字段，部门路径从一级部门开始。
 type ActiveEmployee struct {
 	ID             primitive.ObjectID `json:"id"`
+	UID            string             `json:"-"`
 	DisplayName    string             `json:"display_name"`
 	DepartmentPath []string           `json:"department_path"`
 	JobName        string             `json:"job_name"`

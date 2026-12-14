@@ -17,6 +17,9 @@ import {
   Settings as SettingsIcon,
   People as PeopleIcon,
   BadgeOutlined as BadgeIcon,
+  AccountTreeOutlined,
+  BarChartOutlined,
+  EventBusyOutlined,
   Search as SearchIcon,
 } from '@mui/icons-material'
 import { useNavigate, useLocation } from 'react-router-dom'
@@ -35,6 +38,9 @@ const menuItems: MenuItem[] = [
   { text: '内容查询', icon: <SearchIcon />, path: '/content-search' },
   { text: '人员管理', icon: <PeopleIcon />, path: '/users' },
   { text: '在职人员', icon: <BadgeIcon />, path: '/active-employees' },
+  { text: '部门架构', icon: <AccountTreeOutlined />, path: '/departments' },
+  { text: '部门工时', icon: <BarChartOutlined />, path: '/department-workload' },
+  { text: '未填工时', icon: <EventBusyOutlined />, path: '/missing-workload' },
   { text: '系统设置', icon: <SettingsIcon />, path: '/settings' },
 ]
 

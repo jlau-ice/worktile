@@ -27,6 +27,24 @@ export interface ActiveEmployee {
   disabled_at?: number
 }
 
+export interface WorkPeriod {
+  start: string
+  end: string
+}
+
+export interface EmployeeHours extends ActiveEmployee {
+  entries: number
+  hours: number
+}
+
+export interface WorkDetails {
+  items: Pick<WorkloadEntry, 'id' | 'description' | 'duration' | 'reported_at' | 'project_name' | 'task_title'>[]
+  entries: number
+  hours: number
+  projects: number
+  page_size: number
+}
+
 export interface UserSearchParams {
   name: string
   status?: number

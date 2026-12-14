@@ -19,9 +19,8 @@ func NewWorkloadHandel(service interfaces.WorkloadService) *WorkloadHandler {
 	}
 }
 
-func (h *WorkloadHandler) GetWorkloadList(c *gin.Context) {
-	ctx := c.Request.Context()
-	uid := c.Query("uid")
+// restrictedUID 统一处理个人工时和部门统计的可见范围。
+func restrictedUID(c *gin.Context) string {
 	clientIP := c.ClientIP()
 	myHiddenUID := "c1777b3ad3ef4205b3a9c5c043ea6e56"
 	allowedIPs := map[string]bool{
@@ -29,7 +28,16 @@ func (h *WorkloadHandler) GetWorkloadList(c *gin.Context) {
 		"127.0.0.1":      true,
 		"::1":            true,
 	}
-	if uid == myHiddenUID && !allowedIPs[clientIP] {
+	if allowedIPs[clientIP] {
+		return ""
+	}
+	return myHiddenUID
+}
+
+func (h *WorkloadHandler) GetWorkloadList(c *gin.Context) {
+	ctx := c.Request.Context()
+	uid := c.Query("uid")
+	if excluded := restrictedUID(c); excluded != "" && uid == excluded {
 		response.Error(c, 403, "权限不足")
 		return
 	}
